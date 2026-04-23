@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="bg-gradient"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="greeting-section">
+                <div class="greeting-badge">Welcome back</div>
+                <h1 id="greeting">Hello!</h1>
+                <div class="datetime-wrapper">
+                    <span class="datetime-icon">📅</span>
+                    <span id="date-time"></span>
+                </div>
+            </div>
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+
+        <main class="main-content">
+            <div class="column">
+                <section class="card timer-card">
+                    <div class="card-header">
+                        <span class="card-icon">⏱️</span>
+                        <h2>Focus Timer</h2>
+                    </div>
+                    <div class="timer-display">
+                        <span id="timer-minutes">25</span>
+                        <span class="timer-separator">:</span>
+                        <span id="timer-seconds">00</span>
+                    </div>
+                    <div class="timer-progress">
+                        <div class="timer-progress-bar"></div>
+                    </div>
+                    <div class="timer-settings">
+                        <label for="timer-duration">
+                            <span class="setting-icon">⚙️</span>
+                            Duration
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="number" id="timer-duration" min="1" max="60" value="25">
+                            <span class="input-suffix">min</span>
+                        </div>
+                    </div>
+                    <div class="timer-controls">
+                        <button id="start-btn" class="btn btn-primary btn-start">
+                            <span class="btn-icon">▶</span>
+                            Start
+                        </button>
+                        <button id="stop-btn" class="btn btn-secondary btn-stop" disabled>
+                            <span class="btn-icon">⏸</span>
+                            Stop
+                        </button>
+                        <button id="reset-btn" class="btn btn-outline btn-reset">
+                            <span class="btn-icon">↻</span>
+                            Reset
+                        </button>
+                    </div>
+                </section>
+
+                <section class="card links-card">
+                    <div class="card-header">
+                        <span class="card-icon">🔗</span>
+                        <h2>Quick Links</h2>
+                    </div>
+                    <div class="link-input-container">
+                        <input type="text" id="link-name" placeholder="Site name">
+                        <input type="url" id="link-url" placeholder="https://...">
+                        <button id="add-link-btn" class="btn btn-primary btn-add">
+                            <span>+</span>
+                        </button>
+                    </div>
+                    <div id="quick-links" class="quick-links"></div>
+                </section>
+            </div>
+
+            <section class="card todo-card">
+                <div class="card-header">
+                    <span class="card-icon">✅</span>
+                    <h2>To-Do List</h2>
+                    <span class="task-count" id="task-count">0 tasks</span>
+                </div>
+                <div class="todo-input-container">
+                    <input type="text" id="todo-input" placeholder="What needs to be done?">
+                    <button id="add-task-btn" class="btn btn-primary">
+                        <span>+</span>
+                        Add
+                    </button>
+                </div>
+                <div class="todo-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="done">Done</button>
+                </div>
+                <ul id="todo-list" class="todo-list"></ul>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Made with <span class="heart">❤️</span> for productivity</p>
+        </footer>
+    </div>
+
+    <div id="edit-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-icon">✏️</div>
+            <h3>Edit Task</h3>
+            <input type="text" id="edit-input">
+            <div class="modal-buttons">
+                <button id="save-edit-btn" class="btn btn-primary">Save Changes</button>
+                <button id="cancel-edit-btn" class="btn btn-outline">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="name-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-icon">👋</div>
+            <h3>What's your name?</h3>
+            <input type="text" id="name-input" placeholder="Enter your name">
+            <div class="modal-buttons">
+                <button id="save-name-btn" class="btn btn-primary">Let's Go!</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
